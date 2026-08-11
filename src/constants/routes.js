@@ -1,0 +1,17 @@
+export const ROUTES = {
+  HOME: '/',
+  LOGIN: '/login',
+  REGISTER: '/register',
+  FORGOT_PASSWORD: '/forgot-password',
+  DASHBOARD: '/dashboard',
+  TASKS: '/tasks',
+  KANBAN: '/kanban',
+  CALENDAR: '/calendar',
+  HABITS: '/habits',
+  ANALYTICS: '/analytics',
+  AI_ASSISTANT: '/ai-assistant',
+  ACHIEVEMENTS: '/achievements',
+  REWARDS: '/rewards',  
+  PROFILE: '/profile',
+  SETTINGS: '/settings',
+};

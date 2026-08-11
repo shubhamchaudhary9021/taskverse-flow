@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Dark theme (default) -- values are "R G B" so Tailwind's rgb(var(...) / <alpha-value>) works */
+  --c-base: 11 14 26;
+  --c-panel: 20 24 40;
+  --c-border: 35 40 66;
+  --c-ink: 231 233 245;
+  --c-ink-dim: 154 160 195;
+  --glass-bg-alpha: 0.55;
+  --glass-border-alpha: 0.08;
+}
+
+:root:not(.dark) {
+  /* Light theme overrides */
+  --c-base: 246 247 251;
+  --c-panel: 255 255 255;
+  --c-border: 226 229 241;
+  --c-ink: 22 25 43;
+  --c-ink-dim: 100 106 138;
+  --glass-bg-alpha: 0.7;
+  --glass-border-alpha: 0.06;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--c-base));
+  transition: background-color 0.2s ease;
+}
+
+::selection {
+  background: #7C5CFC;
+  color: #fcfbfb;
+}
+
+/* Glass panel primitive, reused everywhere a card/surface appears */
+.glass {
+  background: rgb(var(--c-panel) / var(--glass-bg-alpha));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgb(var(--c-ink) / var(--glass-border-alpha));
+}
+
+/* Focus visibility kept even inside glass surfaces */
+:focus-visible {
+  outline: 2px solid #22D3EE;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom scrollbar to match theme */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--c-base));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-border));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7C5CFC;
+}
